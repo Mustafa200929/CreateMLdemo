@@ -10,7 +10,7 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         NavigationStack{
-              HomeView()
+              ImageView()
         }
     }
 }
@@ -18,5 +18,4 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-        .environmentObject(PointsProcessor())
 }

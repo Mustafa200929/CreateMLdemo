@@ -8,13 +8,12 @@ import SwiftUI
 import PhotosUI
 
 struct ImageView: View{
-    @Binding var selectedImage: UIImage?
+    @State private var selectedImage: UIImage?
     @State private var selectedItem: PhotosPickerItem?
     @State private var cameraViewShown: Bool = false
     @State private var finalBottomImage: Image?
     @State private var finalTopImage: Image?
     @EnvironmentObject var processor: ImageProcessor
-    @EnvironmentObject var pointsProcessor: PointsProcessor
     @State private var resultsViewShown: Bool = false
     var body: some View{
         VStack{
@@ -88,6 +87,6 @@ struct ImageView: View{
 }
 
 #Preview{
-    ImageView(selectedImage: .constant(UIImage(named: "Photo 2")!))
+    ImageView()
         .environmentObject(ImageProcessor())
 }

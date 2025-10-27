@@ -8,11 +8,9 @@ import SwiftUI
 
 struct ResultsViewScan: View {
     @EnvironmentObject var processor: ImageProcessor
-    @EnvironmentObject var pointsProcessor: PointsProcessor
-    @EnvironmentObject var storageProcessor: StorageProcessor
     @Environment(\.dismiss) private var dismiss
-    @State private var pointsNotAdded = true
     @State private var showHome: Bool = false
+    @State private var showInsight: Bool = false
     var body: some View {
         VStack{
             HStack{
@@ -28,22 +26,18 @@ struct ResultsViewScan: View {
                 }
                 .buttonStyle(.plain)
                 .fullScreenCover(isPresented: $showHome) {
-                    HomeView()
+                    ImageView()
                 }
+                
                 Button{
-                    storageProcessor.images.insert(processor.currentSession.originalImage!, at:0)
-                    showHome.toggle()
+                    showInsight.toggle()
                 }label:{
-                    Text("Save Outfit?")
+                    Text("View insights")
                         .padding()
-                        .background(Colours.airForceBlue)
-                        .clipShape(Capsule())
-                        .padding(.trailing)
                         .foregroundStyle(Colours.text)
                 }
-                .buttonStyle(.plain)
-                .fullScreenCover(isPresented: $showHome) {
-                    HomeView()
+                .fullScreenCover(isPresented: $showInsight) {
+                    InsightView()
                 }
             }
             ZStack{
@@ -65,15 +59,7 @@ struct ResultsViewScan: View {
                         .clipShape(RoundedRectangle(cornerRadius: 20))
                         .multilineTextAlignment(.center)
                         .frame(width: 300)
-                        .onAppear{
-                            if pointsNotAdded{
-                                print(processor.currentSession.points)
-                                print(processor.currentSession.points*10)
-                                pointsProcessor.addPoints(value: processor.currentSession.points*10)
-                                pointsNotAdded = false
-                            }
-                        }
-
+                       
                     if let message = Messages[processor.currentSession.points]{
                         Text(message)
                             .padding()
@@ -104,8 +90,6 @@ struct ResultsViewScan: View {
     
    return ResultsViewScan()
         .environmentObject(mockProcessor)
-        .environmentObject(PointsProcessor())
-        .environmentObject(StorageProcessor())
 }
 
 
